@@ -3,6 +3,12 @@
    Bump CACHE when the precached files change. Navigation is network-first, so an
    online open still receives a new index.html even before that bump. */
 var CACHE = 'salary-calc-v1';
+/* Same URL as the stylesheet in index.html. The page requests it before this
+   worker controls the document, so install fetches it explicitly. A modern
+   browser User-Agent makes Google return woff2; if the header is dropped, the
+   worker's own browser UA is already a woff2 client. */
+var FONT_CSS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap';
+var FONT_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 var PRECACHE = [
   './',
   './index.html',
@@ -43,6 +49,69 @@ function store(cache, url, response) {
   });
 }
 
+/* Drop Vary so a stylesheet request matches the copy we stored from install.
+   Google sends Vary: Sec-Fetch-*, which would hide that copy from the page. */
+function storeStripped(cache, url, response) {
+  if (!response || !(response.ok || response.type === 'opaque')) return Promise.resolve();
+  if (response.type === 'opaque') return cache.put(url, response);
+  return response.blob().then(function (body) {
+    var headers = new Headers(response.headers);
+    headers.delete('vary');
+    headers.delete('content-encoding');
+    headers.delete('content-length');
+    return cache.put(url, new Response(body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: headers
+    }));
+  });
+}
+
+function fontFileUrls(css) {
+  var urls = [];
+  var re = /url\(\s*(['"]?)(https:\/\/fonts\.gstatic\.com\/[^)'"]+)\1\s*\)/g;
+  var match;
+  while ((match = re.exec(css))) {
+    if (urls.indexOf(match[2]) === -1) urls.push(match[2]);
+  }
+  return urls;
+}
+
+function fontCssRequest() {
+  var init = { mode: 'cors', cache: 'reload' };
+  try {
+    return new Request(FONT_CSS, {
+      mode: 'cors',
+      cache: 'reload',
+      headers: { 'User-Agent': FONT_UA }
+    });
+  } catch (e) {
+    return new Request(FONT_CSS, init);
+  }
+}
+
+function warmFonts(cache) {
+  return cache.match(FONT_CSS, { ignoreVary: true }).then(function (cachedCss) {
+    return cache.keys().then(function (keys) {
+      var hasFile = keys.some(function (req) { return req.url.indexOf('fonts.gstatic.com') !== -1; });
+      if (cachedCss && hasFile) return;
+      return fetch(fontCssRequest()).then(function (response) {
+        if (!response || !response.ok) return;
+        return response.text().then(function (css) {
+          var headers = new Headers({ 'Content-Type': 'text/css; charset=utf-8' });
+          return cache.put(FONT_CSS, new Response(css, { status: 200, headers: headers })).then(function () {
+            return Promise.all(fontFileUrls(css).map(function (fontUrl) {
+              return fetch(new Request(fontUrl, { mode: 'cors', cache: 'reload' })).then(function (fontRes) {
+                return storeStripped(cache, fontUrl, fontRes);
+              }).catch(function () {});
+            }));
+          });
+        });
+      });
+    });
+  }).catch(function () {});
+}
+
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
@@ -53,7 +122,9 @@ self.addEventListener('install', function (event) {
           }
           return store(cache, url, response);
         });
-      }));
+      })).then(function () {
+        return warmFonts(cache);
+      });
     }).then(function () {
       return self.skipWaiting();
     })
@@ -91,9 +162,9 @@ self.addEventListener('activate', function (event) {
 
 function staleWhileRevalidate(request, event) {
   return caches.open(CACHE).then(function (cache) {
-    return cache.match(request).then(function (cached) {
+    return cache.match(request, { ignoreVary: true }).then(function (cached) {
       var network = fetch(request).then(function (response) {
-        return store(cache, request, response.clone()).catch(function () {}).then(function () {
+        return storeStripped(cache, request.url, response.clone()).catch(function () {}).then(function () {
           return response;
         });
       }).catch(function () { return null; });
@@ -146,6 +217,11 @@ function cacheFirst(request) {
     });
   });
 }
+
+self.addEventListener('message', function (event) {
+  if (!event.data || event.data.type !== 'warm-fonts') return;
+  event.waitUntil(caches.open(CACHE).then(warmFonts));
+});
 
 self.addEventListener('fetch', function (event) {
   var request = event.request;

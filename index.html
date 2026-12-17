@@ -1566,7 +1566,11 @@ try{
 <script>
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(){
+      return navigator.serviceWorker.ready;
+    }).then(function(reg){
+      if(reg.active) reg.active.postMessage({type:'warm-fonts'});
+    }).catch(function(){});
   });
 }
 </script>
