@@ -63,18 +63,18 @@
   color-scheme:light;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;width:100%;overflow:hidden;background:var(--bg-0);color:var(--ink-0);font-family:var(--font-ar);font-weight:400;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html,body{height:100%;height:100dvh;width:100%;overflow:hidden;background:var(--bg-0);color:var(--ink-0);font-family:var(--font-ar);font-weight:400;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 html[lang="en"] body{font-family:var(--font-en)}
 button,input,textarea,select{font-family:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none}
 svg{display:block;flex-shrink:0}
 .num,bdi,.sal-amt,.shb-amt,.cd-num,.sh-day-big,.bk-r,.month-blk-tot,.grand-amt,.cal-day-g,.dr-val,.qc-r-val,.hol-date,.set-sub,.cs-sub,.step-val,.date-display-val,.shb-note,.sal-sub{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 .sal-amt,.shb-amt,.cd-num,.sh-day-big,.bk-r,.month-blk-tot,.grand-amt,.cal-day-g,.step-val,.qc-r-val.big{font-family:var(--font-num)}
-#app{height:100dvh;height:100vh;position:relative;overflow:hidden;background:var(--bg-0)}
+#app{height:100vh;height:100dvh;max-height:100dvh;position:relative;overflow:hidden;background:var(--bg-0)}
 .ambient{display:none}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity 260ms var(--ease),transform 260ms var(--ease);z-index:1;background:var(--bg-0)}
-.screen.active{opacity:1;pointer-events:auto;transform:translateY(0)}
-.scroll-body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:4px 16px calc(var(--sb) + 108px)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:none;transition:opacity 260ms var(--ease);z-index:1;background:var(--bg-0)}
+.screen.active{opacity:1;pointer-events:auto;transform:none}
+.scroll-body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:8px 16px calc(110px + env(safe-area-inset-bottom,0px))}
 .scroll-body::-webkit-scrollbar{display:none}
 #settingsScreen .scroll-body,#setupScreen{padding-bottom:calc(var(--sb) + 28px)}
 
@@ -83,21 +83,32 @@ button:active,.sal-card:active,.set-row:active,.hol-item:active,.cal-day:active,
 .nav-btn:active span{display:inline-block;transform:scale(.96);transition:transform 110ms ease-out}
 
 /* onboarding */
+@keyframes obIconIn{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes obFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes obPulse{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.85;transform:scale(1.08)}}
+@keyframes obRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 #obScreen{justify-content:flex-end;padding-bottom:calc(var(--sb) + 28px);background:var(--bg-0)}
 .ob-slides{flex:1;position:relative;overflow:hidden}
-.ob-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 28px 16px;opacity:0;transform:translateX(24px);transition:opacity 260ms var(--ease),transform 260ms var(--ease);text-align:center}
-[dir="ltr"] .ob-slide{transform:translateX(-24px)}
-.ob-slide.active{opacity:1;transform:translateX(0)}
-.ob-slide.exit{opacity:0}
-.ob-visual{width:96px;height:96px;display:flex;align-items:center;justify-content:center;margin-bottom:28px;border-radius:28px;background:var(--surf-0);border:1px solid var(--line-1);color:var(--gold)}
-.ob-visual svg{width:40px;height:40px}
+.ob-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 28px 16px;opacity:0;transform:translateX(-28px);transition:opacity 320ms var(--ease),transform 320ms var(--ease);text-align:center;pointer-events:none}
+[dir="ltr"] .ob-slide{transform:translateX(28px)}
+.ob-slide.active{opacity:1;transform:none;pointer-events:auto}
+.ob-slide.exit{opacity:0;transform:translateX(28px)}
+[dir="ltr"] .ob-slide.exit{transform:translateX(-28px)}
+.ob-visual{width:96px;height:96px;display:flex;align-items:center;justify-content:center;margin-bottom:28px;border-radius:28px;background:var(--surf-0);border:1px solid var(--line-1);color:var(--gold);position:relative}
+.ob-slide.active .ob-visual{animation:obIconIn 480ms var(--ease) both,obFloat 3.4s ease-in-out 520ms infinite}
+.ob-visual::before{content:'';position:absolute;inset:-22px;border-radius:40px;background:radial-gradient(circle,var(--gold-glow),transparent 68%);z-index:0;pointer-events:none}
+.ob-slide.active .ob-visual::before{animation:obPulse 3.4s ease-in-out infinite}
+.ob-visual svg{width:40px;height:40px;position:relative;z-index:1}
 .ob-orbit,.ob-orbit-2{display:none}
+.ob-slide.active .ob-title{animation:obRise 420ms var(--ease) 90ms both}
+.ob-slide.active .ob-desc{animation:obRise 420ms var(--ease) 170ms both}
+.ob-slide.active .ob-badge{animation:obRise 420ms var(--ease) 250ms both}
 .ob-title{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px}
 .ob-acc{color:var(--gold)}
 .ob-desc{font-size:15px;color:var(--ink-2);line-height:1.7;max-width:320px}
 .ob-badge{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:6px 12px;border-radius:var(--r-full);background:var(--rest-bg);color:var(--rest);font-size:12px;font-weight:600}
 .ob-dots{display:flex;justify-content:center;gap:6px;padding:8px 0 16px}
-.ob-dot{height:6px;width:6px;border-radius:var(--r-full);background:var(--ink-4);transition:width 260ms var(--ease),background 260ms var(--ease)}
+.ob-dot{height:6px;width:6px;border-radius:var(--r-full);background:var(--ink-4);transition:width 260ms var(--ease),background 260ms var(--ease),transform 260ms var(--ease)}
 .ob-dot.active{width:22px;background:var(--gold)}
 .ob-nav{display:flex;gap:8px;padding:0 20px}
 .ob-skip{flex:1;padding:15px;border-radius:14px;background:var(--surf-1);color:var(--ink-1);font-size:15px;font-weight:600}
@@ -116,9 +127,14 @@ button:active,.sal-card:active,.set-row:active,.hol-item:active,.cal-day:active,
 .sec-lbl svg{width:15px;height:15px}
 .flds{display:flex;flex-direction:column;gap:12px}
 .flbl{font-size:13px;color:var(--ink-1);font-weight:600;margin-bottom:6px}
-.finput{width:100%;background:var(--surf-1);border:1px solid var(--line-1);border-radius:12px;padding:14px;font-size:16px;color:var(--ink-0);outline:none}
+.finput{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:var(--surf-1);border:1px solid var(--line-1);border-radius:12px;padding:14px;font-size:16px;color:var(--ink-0);outline:none}
 input.finput[type="text"]{direction:inherit;text-align:start}
-input.finput[type="number"],input.finput[type="date"]{direction:ltr;text-align:end;font-family:var(--font-num);font-variant-numeric:tabular-nums}
+input.finput[type="number"],input.finput[type="date"]{direction:ltr;text-align:start;font-family:var(--font-num);font-variant-numeric:tabular-nums}
+input[type="date"]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+input[type="date"]::-webkit-date-and-time-value{text-align:start;min-width:0}
+input[type="date"]::-webkit-datetime-edit{display:inline-flex;min-width:0;padding:0}
+.flds,.flds>div,.form-grid,.form-grid>div,.setup-sec,.modal-flds>div,.date-slot{min-width:0;max-width:100%}
+.date-slot{display:block;width:100%;overflow:hidden}
 html[lang="en"] input.finput[type="number"],html[lang="en"] input.finput[type="date"]{text-align:start}
 .finput:focus{border-color:var(--gold);background:var(--surf-0)}
 .finput::placeholder{color:var(--ink-3)}
@@ -128,7 +144,7 @@ html[lang="en"] input.finput[type="number"],html[lang="en"] input.finput[type="d
 .btn-main{width:100%;background:var(--gold);color:var(--gold-ink);border-radius:14px;padding:16px;font-size:16px;font-weight:700;margin-top:4px}
 
 /* header */
-.app-hdr{padding:calc(var(--st) + 14px) 16px 8px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:transparent}
+.app-hdr{padding:calc(var(--st) + 14px) 16px 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--bg-0);position:relative;z-index:5}
 .hdr-greet{min-width:0}
 .hdr-hi{font-size:13px;color:var(--ink-2);font-weight:500}
 .hdr-name{font-size:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -137,7 +153,7 @@ html[lang="en"] input.finput[type="number"],html[lang="en"] input.finput[type="d
 .icon-btn svg{width:18px;height:18px}
 
 /* floating pill */
-.bot-nav{position:absolute;left:50%;bottom:calc(var(--sb) + 12px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(19,23,34,.72);border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 28px rgba(0,0,0,.35);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);z-index:30}
+.bot-nav{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(19,23,34,.72);border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 28px rgba(0,0,0,.35);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);z-index:40}
 [data-theme="light"] .bot-nav{background:rgba(255,255,255,.78);border-color:rgba(15,23,42,.08);box-shadow:0 10px 28px rgba(15,23,42,.12)}
 .nav-indicator{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:#1B2130;box-shadow:inset 0 0 0 1px rgba(245,183,59,.35);transition:transform 260ms var(--ease),width 260ms var(--ease),opacity 260ms var(--ease);z-index:0;opacity:0}
 [data-theme="light"] .nav-indicator{background:#fff;box-shadow:inset 0 0 0 1px rgba(180,118,10,.28),0 1px 2px rgba(15,23,42,.06)}
@@ -148,7 +164,7 @@ html[lang="en"] input.finput[type="number"],html[lang="en"] input.finput[type="d
 .nav-pip{display:none}
 
 /* status */
-.status-hero{background:var(--surf-0);border:1px solid var(--line-1);border-radius:22px;padding:18px 18px 16px;margin-bottom:12px}
+.status-hero{background:var(--surf-0);border:1px solid var(--line-1);border-radius:22px;padding:18px 18px 16px;margin-bottom:12px;overflow:visible}
 .sh-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .sh-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--surf-1);color:var(--ink-2)}
 .status-hero.work .sh-icon{background:var(--work-bg);color:var(--work)}
@@ -157,9 +173,9 @@ html[lang="en"] input.finput[type="number"],html[lang="en"] input.finput[type="d
 .sh-text{flex:1;min-width:0}
 .sh-label{font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:2px}
 .sh-status{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
-.sh-day-line{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;min-height:44px}
-.sh-day-prefix,.sh-day-of{font-size:15px;font-weight:600;color:var(--ink-1)}
-.sh-day-big{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--ink-0)}
+.sh-day-line{display:flex;align-items:center;gap:8px;margin-bottom:12px;min-height:56px;padding-top:6px;overflow:visible}
+.sh-day-prefix,.sh-day-of{font-size:15px;font-weight:600;color:var(--ink-1);line-height:1.4}
+.sh-day-big{font-size:40px;font-weight:700;line-height:1.25;letter-spacing:-.03em;color:var(--ink-0);display:inline-block;padding-top:2px;overflow:visible}
 .status-hero.work .sh-day-big{color:var(--work)}
 .status-hero.rest .sh-day-big{color:var(--rest)}
 .sh-progress-wrap{height:6px;background:var(--surf-1);border-radius:999px;overflow:hidden}
@@ -181,16 +197,17 @@ html[lang="en"] input.finput[type="number"],html[lang="en"] input.finput[type="d
 .qc-head-icon svg{width:16px;height:16px}
 .qc-title{font-size:16px;font-weight:700}
 .qc-sub{font-size:13px;color:var(--ink-2);margin:6px 0 12px;line-height:1.5}
-.date-field{display:flex;align-items:center;gap:8px;position:relative}
-.date-display{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surf-1);border:1px solid var(--line-1);border-radius:14px;padding:13px 14px;font-weight:600}
+.date-field{display:flex;align-items:center;gap:8px;position:relative;min-width:0;max-width:100%}
+.date-hit{position:relative;flex:1;min-width:0;max-width:100%}
+.date-display{width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surf-1);border:1px solid var(--line-1);border-radius:14px;padding:13px 14px;font-weight:600;pointer-events:none}
 .date-display svg{width:18px;height:18px;color:var(--ink-2)}
 .date-display-val{direction:ltr;unicode-bidi:isolate;font-family:var(--font-num);font-weight:650;letter-spacing:.01em}
 .date-display-val.ph{color:var(--ink-3);font-family:inherit;font-weight:500}
-.today-btn{flex:none;background:var(--surf-1);border:1px solid var(--line-1);border-radius:999px;padding:12px 14px;font-size:13px;font-weight:700}
-.qc-clear{width:40px;height:40px;border-radius:12px;display:none;align-items:center;justify-content:center;background:var(--surf-1);color:var(--ink-2);flex:none}
+.today-btn{flex:none;position:relative;z-index:3;background:var(--surf-1);border:1px solid var(--line-1);border-radius:999px;padding:12px 14px;font-size:13px;font-weight:700}
+.qc-clear{width:40px;height:40px;border-radius:12px;display:none;align-items:center;justify-content:center;background:var(--surf-1);color:var(--ink-2);flex:none;position:relative;z-index:3}
 .qc-clear.show{display:flex}
 .qc-clear svg{width:14px;height:14px}
-.date-native{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.date-native{position:absolute;inset:0;width:100%;height:100%;max-width:100%;min-width:0;margin:0;padding:0;border:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;font-size:16px;z-index:2}
 .qc-result{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows 280ms var(--ease-spring),opacity 280ms ease,margin-top 280ms ease}
 .qc-result.show{grid-template-rows:1fr;opacity:1;margin-top:12px}
 .qc-result-inner{overflow:hidden;min-height:0}
@@ -416,6 +433,7 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
   [data-theme="light"] body{background:#D9DDE6}
   #app{width:min(430px,100%);margin-inline:auto;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
   [data-theme="light"] #app{box-shadow:0 0 0 1px rgba(15,23,42,.06)}
+  .bot-nav{position:absolute}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
@@ -541,7 +559,7 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
       <div class="flds">
         <div>
           <div class="flbl" id="s_startLbl">تاريخ بداية أول دوام</div>
-          <input class="finput" type="date" id="s_startDate">
+          <div class="date-slot"><input class="finput" type="date" id="s_startDate"></div>
         </div>
       </div>
     </div>
@@ -610,13 +628,15 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
       </div>
       <div class="qc-sub" id="qc_sub">اختر أي تاريخ واعرف هل ستكون في دوام أو إجازة</div>
       <div class="date-field">
-        <button type="button" class="date-display" onclick="openNativeDate('qc_date')">
-          <span class="date-display-val ph" id="qc_dateLabel">اختر تاريخاً</span>
-          <svg><use href="#i-calendar"/></svg>
-        </button>
+        <label class="date-hit">
+          <span class="date-display">
+            <span class="date-display-val ph" id="qc_dateLabel">اختر تاريخاً</span>
+            <svg><use href="#i-calendar"/></svg>
+          </span>
+          <input class="date-native" type="date" id="qc_date" oninput="checkDate()" onchange="checkDate()">
+        </label>
         <button type="button" class="today-btn" id="qc_today" onclick="pickToday()">اليوم</button>
         <button type="button" class="qc-clear" id="qc_clear" onclick="clearCheck()" aria-label="مسح"><svg><use href="#i-close"/></svg></button>
-        <input class="date-native" type="date" id="qc_date" oninput="checkDate()" onchange="checkDate()">
       </div>
       <div class="qc-result" id="qc_result"></div>
     </div>
@@ -700,8 +720,8 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
       </div>
       <div id="caf_hint" class="af-hint" style="color:var(--rest)">✓ ستُضاف للراتب وتظهر في التقويم</div>
       <div class="form-grid">
-        <div><div class="flbl">من</div><input class="finput" type="date" id="caf_from"></div>
-        <div><div class="flbl">إلى</div><input class="finput" type="date" id="caf_to"></div>
+        <div><div class="flbl">من</div><div class="date-slot"><input class="finput" type="date" id="caf_from"></div></div>
+        <div><div class="flbl">إلى</div><div class="date-slot"><input class="finput" type="date" id="caf_to"></div></div>
       </div>
       <div class="btn-row">
         <button class="btn-s gold" onclick="addCalHol()"><svg><use href="#i-check"/></svg><span>حفظ</span></button>
@@ -817,8 +837,8 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
         </div>
         <div id="af_hint" class="af-hint">✓ ستُضاف للراتب وتظهر في التقويم</div>
         <div class="form-grid">
-          <div><div class="flbl" id="af_fl">من</div><input class="finput" type="date" id="af_from"></div>
-          <div><div class="flbl" id="af_tl">إلى</div><input class="finput" type="date" id="af_to"></div>
+          <div><div class="flbl" id="af_fl">من</div><div class="date-slot"><input class="finput" type="date" id="af_from"></div></div>
+          <div><div class="flbl" id="af_tl">إلى</div><div class="date-slot"><input class="finput" type="date" id="af_to"></div></div>
         </div>
         <div class="btn-row">
           <button class="btn-s gold" onclick="addHol()"><svg><use href="#i-check"/></svg><span>حفظ</span></button>
@@ -876,7 +896,7 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
     <div class="modal-handle"></div>
     <div class="modal-title" id="sm_title">تعديل تاريخ البداية</div>
     <div class="modal-flds">
-      <div><div class="flbl" id="sm_lbl">تاريخ بداية أول دوام</div><input class="finput" type="date" id="sm_date"></div>
+      <div><div class="flbl" id="sm_lbl">تاريخ بداية أول دوام</div><div class="date-slot"><input class="finput" type="date" id="sm_date"></div></div>
       <div class="btn-row">
         <button class="btn-s gold" onclick="saveStart()"><svg><use href="#i-check"/></svg><span>حفظ</span></button>
         <button class="btn-s ghost" onclick="closeModal('startModal')">إلغاء</button>
@@ -1020,6 +1040,8 @@ var holidays=[];var cycleIdx=0;var cdTimer=null;var obIdx=0;var currentTab='home
 function save(){try{localStorage.setItem('oilrig_cfg',JSON.stringify(cfg));}catch(e){}try{saveUserHols();}catch(e){}}
 function load(){var c=null,h=null;try{c=localStorage.getItem('oilrig_cfg');}catch(e){}try{h=localStorage.getItem('oilrig_hols');}catch(e){}if(c){try{var p=JSON.parse(c);for(var k in p){if(Object.prototype.hasOwnProperty.call(p,k))cfg[k]=p[k];}}catch(e){}}var stored=null;if(h){try{stored=JSON.parse(h);}catch(e){stored=null;}}userHols=Array.isArray(stored)?stored.filter(function(x){return x&&x.type!=='official';}):[];loadEidAdj();rebuildHols();}
 function _s(id,val){var el=document.getElementById(id);if(el&&val!==undefined)el.textContent=val;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;';});}
+function safeType(type){return type==='official'||type==='custom'||type==='reminder'?type:'custom';}
 function pad(n){return n<10?'0'+n:String(n);}
 function fmt(n){try{return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}catch(e){return n.toFixed(2);}}
 function fmtD(d){return pad(d.getDate())+' / '+pad(d.getMonth()+1)+' / '+d.getFullYear();}
@@ -1033,10 +1055,15 @@ function syncQcLabel(){
 }
 function openNativeDate(id){
   var el=document.getElementById(id);if(!el)return;
-  if(typeof el.showPicker==='function'){try{el.showPicker();return;}catch(e){}}
-  el.focus();
+  try{el.focus();}catch(e){}
 }
-function pickToday(){var el=document.getElementById('qc_date');if(!el)return;el.value=dkey(new Date());checkDate();}
+function pickToday(){
+  var el=document.getElementById('qc_date');if(!el)return;
+  el.value=dkey(new Date());
+  try{el.dispatchEvent(new Event('input',{bubbles:true}));}catch(e){}
+  try{el.dispatchEvent(new Event('change',{bubbles:true}));}catch(e){}
+  checkDate();
+}
 /* Local-date key YYYY-MM-DD (no UTC conversion) */
 function dkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function parseD(s){var p=String(s).split('-');return new Date(+p[0],(+p[1])-1,+p[2]);}
@@ -1059,13 +1086,6 @@ function obNext(){
     (function(p){setTimeout(function(){try{slides[p].classList.remove('exit');}catch(e){}},450);}(obIdx));
     obIdx++;
     slides[obIdx].classList.add('active');
-    /* Re-trigger entrance animations on new slide content */
-    var title=slides[obIdx].querySelector('.ob-title');
-    var desc=slides[obIdx].querySelector('.ob-desc');
-    var badge=slides[obIdx].querySelector('.ob-badge');
-    if(title){title.style.animation='none';var w1=title.offsetWidth;title.style.animation='obTitleIn .7s var(--ease-out) .2s backwards';}
-    if(desc){desc.style.animation='none';var w2=desc.offsetWidth;desc.style.animation='obTitleIn .7s var(--ease-out) .4s backwards';}
-    if(badge){badge.style.animation='none';var w3=badge.offsetWidth;badge.style.animation='obTitleIn .7s var(--ease-out) .6s backwards';}
     for(var i=0;i<dots.length;i++) dots[i].classList.toggle('active',i===obIdx);
     if(obIdx===slides.length-1){var nb=document.getElementById('obNext');var sk=document.getElementById('obSkip');if(nb)nb.textContent=cfg.lang==='ar'?'ابدأ الآن':'Start Now';if(sk)sk.style.display='none';}
   }catch(e){endOb();}
@@ -1236,7 +1256,7 @@ function checkDate(){
   else{st='<div class="qc-status rest">'+dateLine+'<div class="qc-r-top"><div class="qc-r-ico"><svg><use href="#i-sun"/></svg></div><div class="qc-r-status">'+t.inVacation+'</div></div><div class="qc-r-rows"><div class="qc-r-row"><div class="qc-r-lbl">'+(isAr?'اليوم':'Day')+'</div><div class="qc-r-val big">'+s.dayInPeriod+' / '+s.totalInPeriod+'</div></div><div class="qc-r-row"><div class="qc-r-lbl">'+t.untilShift+'</div><div class="qc-r-val">'+s.remainInPeriod+' '+t.days+'</div></div></div><div class="qc-r-period">'+fmtD(s.offStart)+' — '+fmtD(s.offEnd)+'</div></div>';}
   var hs=holsOnDate(dkey(sel));
   if(hs.length){
-    var names=[];for(var q=0;q<hs.length;q++){var hn=hs[q].name;if(!isAr){hn=hn.replace('عيد الفطر','Eid al-Fitr').replace('عيد الأضحى','Eid al-Adha').replace('اليوم التأسيسي','Founding Day').replace('اليوم الوطني','National Day');}names.push(hn+(hs[q].type==='reminder'?(isAr?' (تذكير)':' (reminder)'):''));}
+    var names=[];for(var q=0;q<hs.length;q++){var hn=hs[q].name;if(!isAr){hn=hn.replace('عيد الفطر','Eid al-Fitr').replace('عيد الأضحى','Eid al-Adha').replace('اليوم التأسيسي','Founding Day').replace('اليوم الوطني','National Day');}names.push(esc(hn)+(hs[q].type==='reminder'?(isAr?' (تذكير)':' (reminder)'):''));}
     var holHtml='<div class="qc-hol-line"><svg width="14" height="14"><use href="#i-star"/></svg><span>'+names.join('، ')+'</span></div>';
     st=st.replace(/<\/div>$/,holHtml+'</div>');
   }
@@ -1362,7 +1382,7 @@ function renderCal(start,end){
   }
   var el=document.getElementById('calContainer');if(el)el.innerHTML=h;
 }
-function renderPH(start,end,t){var ph=holsInRange(start,end);var el=document.getElementById('periodHols');if(!el)return;if(!ph.length){el.innerHTML='<div class="empty"><div class="empty-ico"><svg><use href="#i-check"/></svg></div>'+t.noHols+'</div>';return;}var h='';for(var i=0;i<ph.length;i++){var hh=ph[i];h+='<div class="hol-item"><div class="hol-info"><div class="hol-name">'+hh.name+'</div><div class="hol-date"><bdi>'+fmtISO(hh.from)+'</bdi>'+(hh.from!==hh.to?' – <bdi>'+fmtISO(hh.to)+'</bdi>':'')+'</div></div><span class="hol-badge '+hh.type+'">'+(t[hh.type]||hh.type)+'</span></div>';}el.innerHTML=h;}
+function renderPH(start,end,t){var ph=holsInRange(start,end);var el=document.getElementById('periodHols');if(!el)return;if(!ph.length){el.innerHTML='<div class="empty"><div class="empty-ico"><svg><use href="#i-check"/></svg></div>'+t.noHols+'</div>';return;}var h='';for(var i=0;i<ph.length;i++){var hh=ph[i];h+='<div class="hol-item"><div class="hol-info"><div class="hol-name">'+esc(hh.name)+'</div><div class="hol-date"><bdi>'+fmtISO(hh.from)+'</bdi>'+(hh.from!==hh.to?' – <bdi>'+fmtISO(hh.to)+'</bdi>':'')+'</div></div><span class="hol-badge '+safeType(hh.type)+'">'+(t[safeType(hh.type)]||'')+'</span></div>';}el.innerHTML=h;}
 
 /* ═══ COUNTDOWN with FLIP ANIMATION ═══ */
 function startCD(){if(cdTimer)clearInterval(cdTimer);updateCD();cdTimer=setInterval(updateCD,1000);}
@@ -1463,7 +1483,7 @@ function renderHolsList(){
   if(!holidays.length){el.innerHTML='<div class="empty"><div class="empty-ico"><svg><use href="#i-calendar"/></svg></div>'+t.noHols+'</div>';return;}
   var yNow=new Date().getFullYear();var yLo=yNow-1,yHi=yNow+2;if(cfg.startDate){var yS=parseD(cfg.startDate).getFullYear();if(yS-1<yLo)yLo=yS-1;}
   var sorted=holidays.filter(function(x){if(x.type!=='official'||!x.id)return true;var yy=parseInt(x.from.slice(0,4),10);return yy>=yLo&&yy<=yHi;}).sort(function(a,b){return a.from<b.from?-1:a.from>b.from?1:0;});
-  var h='';for(var i=0;i<sorted.length;i++){var hh=sorted[i];var oi=userHols.indexOf(hh);h+='<div class="hol-item">'+(oi<0?'':'<button class="hol-del" onclick="delHol('+oi+')"><svg><use href="#i-close"/></svg></button>')+'<div class="hol-info"><div class="hol-name">'+hh.name+'</div><div class="hol-date"><bdi>'+fmtISO(hh.from)+'</bdi>'+(hh.from!==hh.to?' – <bdi>'+fmtISO(hh.to)+'</bdi>':'')+'</div></div><span class="hol-badge '+hh.type+'">'+(t[hh.type]||hh.type)+'</span></div>';}
+  var h='';for(var i=0;i<sorted.length;i++){var hh=sorted[i];var oi=userHols.indexOf(hh);h+='<div class="hol-item">'+(oi<0?'':'<button class="hol-del" onclick="delHol('+oi+')"><svg><use href="#i-close"/></svg></button>')+'<div class="hol-info"><div class="hol-name">'+esc(hh.name)+'</div><div class="hol-date"><bdi>'+fmtISO(hh.from)+'</bdi>'+(hh.from!==hh.to?' – <bdi>'+fmtISO(hh.to)+'</bdi>':'')+'</div></div><span class="hol-badge '+safeType(hh.type)+'">'+(t[safeType(hh.type)]||'')+'</span></div>';}
   el.innerHTML=h;
 }
 function toggleAddForm(){var f=document.getElementById('addForm');if(f)f.classList.toggle('open');}
