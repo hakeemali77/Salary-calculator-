@@ -2,7 +2,7 @@
    Paths are relative to this file so the scope stays on the project subpath.
    Bump CACHE when the precached files change. Navigation is network-first, so an
    online open still receives a new index.html even before that bump. */
-var CACHE = 'salary-calc-v2';
+var CACHE = 'salary-calc-v3';
 /* Same URL as the stylesheet in index.html. The page requests it before this
    worker controls the document, so install fetches it explicitly. A modern
    browser User-Agent makes Google return woff2; if the header is dropped, the

@@ -246,6 +246,8 @@ html[lang="en"] input.finput[type="number"],html[lang="en"] input.finput[type="d
 .cycle-switcher{display:flex;align-items:center;gap:8px;padding:8px;margin-bottom:12px}
 .cs-btn{width:38px;height:38px;border-radius:12px;background:var(--surf-1);display:flex;align-items:center;justify-content:center;color:var(--ink-1)}
 .cs-btn svg{width:16px;height:16px}
+/* The button on the left of the screen points left, and the one on the right points right. */
+[dir="ltr"] .cs-next svg,[dir="rtl"] .cs-prev svg{transform:scaleX(-1)}
 .cs-btn:disabled{opacity:.35}
 .cs-ctr{flex:1;text-align:center;min-width:0}
 .cs-name{font-size:16px;font-weight:700}
@@ -666,12 +668,12 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
   </div>
   <div class="scroll-body">
     <div class="cycle-switcher">
-      <button class="cs-btn" onclick="changeCycle(-1)"><svg><use href="#i-chevron-r"/></svg></button>
+      <button class="cs-btn cs-prev" onclick="changeCycle(-1)" aria-label="السابق"><svg><use href="#i-chevron-l"/></svg></button>
       <div class="cs-ctr">
         <div class="cs-name" id="calNavTitle">—</div>
         <div class="cs-sub" id="calNavSub">—</div>
       </div>
-      <button class="cs-btn" onclick="changeCycle(1)"><svg><use href="#i-chevron-l"/></svg></button>
+      <button class="cs-btn cs-next" onclick="changeCycle(1)" aria-label="التالي"><svg><use href="#i-chevron-l"/></svg></button>
     </div>
     <div class="drange cycle-anim">
       <div class="dr-pt">
@@ -733,12 +735,12 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
   </div>
   <div class="scroll-body">
     <div class="cycle-switcher">
-      <button class="cs-btn" onclick="changeCycle(-1)"><svg><use href="#i-chevron-r"/></svg></button>
+      <button class="cs-btn cs-prev" onclick="changeCycle(-1)" aria-label="السابق"><svg><use href="#i-chevron-l"/></svg></button>
       <div class="cs-ctr">
         <div class="cs-name" id="csName">—</div>
         <div class="cs-sub" id="csSub">—</div>
       </div>
-      <button class="cs-btn" onclick="changeCycle(1)"><svg><use href="#i-chevron-l"/></svg></button>
+      <button class="cs-btn cs-next" onclick="changeCycle(1)" aria-label="التالي"><svg><use href="#i-chevron-l"/></svg></button>
     </div>
     <div class="sh-big cycle-anim">
       <div class="riyal-mark" aria-hidden="true"><svg viewBox="0 0 1124.14 1256.39"><use href="#i-riyal"/></svg></div>
