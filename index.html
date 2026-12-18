@@ -74,9 +74,22 @@ svg{display:block;flex-shrink:0}
 .ambient{display:none}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:none;transition:opacity 260ms var(--ease);z-index:1;background:var(--bg-0)}
 .screen.active{opacity:1;pointer-events:auto;transform:none}
-.scroll-body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:8px 16px calc(110px + env(safe-area-inset-bottom,0px))}
+.scroll-body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:8px 16px calc(120px + env(safe-area-inset-bottom,0px))}
 .scroll-body::-webkit-scrollbar{display:none}
-#settingsScreen .scroll-body,#setupScreen{padding-bottom:calc(var(--sb) + 28px)}
+#homeScreen .status-hero{padding:12px 14px 10px;margin-bottom:8px}
+#homeScreen .sh-top{margin-bottom:8px}
+#homeScreen .sh-day-line{min-height:46px;padding-top:0;margin-bottom:8px}
+#homeScreen .quick-check{padding:12px;margin-bottom:8px}
+#homeScreen .qc-sub{margin:2px 0 8px}
+#homeScreen .countdown{padding:10px 12px 12px;margin-bottom:8px}
+#homeScreen .cd-lbl{margin-bottom:6px}
+#homeScreen .cd-num{font-size:22px}
+#homeScreen .cd-block{padding:8px 4px 6px}
+#homeScreen .sal-card{padding:12px 14px 10px;margin-bottom:0}
+#homeScreen .sal-amt{font-size:32px}
+#homeScreen .sal-top{margin-bottom:4px}
+#homeScreen .sal-sub{margin-top:4px}
+#homeScreen .sal-cta{margin-top:8px}
 
 button:active,.sal-card:active,.set-row:active,.hol-item:active,.cal-day:active,.icon-btn:active,.lang-opt:active,.today-btn:active,.date-display:active,.tog-opt:active,.danger-row:active,.cal-add-btn:active{transform:scale(.96);transition:transform 110ms ease-out}
 .nav-btn:active{transform:none}
@@ -198,7 +211,7 @@ html[lang="en"] input.finput[type="number"],html[lang="en"] input.finput[type="d
 .qc-title{font-size:16px;font-weight:700}
 .qc-sub{font-size:13px;color:var(--ink-2);margin:6px 0 12px;line-height:1.5}
 .date-field{display:flex;align-items:center;gap:8px;position:relative;min-width:0;max-width:100%}
-.date-hit{position:relative;flex:1;min-width:0;max-width:100%}
+.date-hit{position:relative;display:block;width:100%;flex:1;min-width:0;max-width:100%}
 .date-display{width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surf-1);border:1px solid var(--line-1);border-radius:14px;padding:13px 14px;font-weight:600;pointer-events:none}
 .date-display svg{width:18px;height:18px;color:var(--ink-2)}
 .date-display-val{direction:ltr;unicode-bidi:isolate;font-family:var(--font-num);font-weight:650;letter-spacing:.01em}
@@ -445,7 +458,7 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
 <!-- SVG Icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-hardhat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20"/><path d="M3 18c0-4 4-7 9-7s9 3 9 7"/><path d="M12 4v4"/><path d="M9 6c0-1 1-2 3-2s3 1 3 2"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
     <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></symbol>
     <symbol id="i-riyal" viewBox="0 0 1124.14 1256.39"><path fill="currentColor" d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path fill="currentColor" d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></symbol>
     <symbol id="i-palm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12c-6-2-8-8-6-10 3-1 6 2 6 6"/><path d="M12 12c6-2 8-8 6-10-3-1-6 2-6 6"/><path d="M12 12c-4 2-6 5-5 8"/><path d="M12 12c4 2 6 5 5 8"/></symbol>
@@ -491,11 +504,11 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
       <div class="ob-visual">
         <div class="ob-orbit"></div>
         <div class="ob-orbit-2"></div>
-        <svg><use href="#i-hardhat"/></svg>
+        <svg><use href="#i-calc"/></svg>
       </div>
-      <div class="ob-title">حاسبة راتب<br><span class="ob-acc">حفر الآبار</span></div>
-      <div class="ob-desc">تطبيق مخصص لنظام 29/27 — يحسب راتبك بدقة بناءً على دوامك الفعلي مع مراعاة الإجازات والجمع</div>
-      <div class="ob-badge"><svg width="12" height="12"><use href="#i-lock"/></svg> بياناتك على جهازك فقط</div>
+      <div class="ob-title" id="ob_t1">حاسبة الراتب</div>
+      <div class="ob-desc" id="ob_d1">تطبيق لنظام 29/27 يحسب راتبك بدقة حسب دوامك الفعلي، مع الجمع والإجازات</div>
+      <div class="ob-badge"><svg width="12" height="12"><use href="#i-lock"/></svg> <span id="ob_b1">بياناتك على جهازك فقط</span></div>
     </div>
     <div class="ob-slide">
       <div class="ob-visual">
@@ -503,8 +516,8 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
         <div class="ob-orbit-2"></div>
         <svg><use href="#i-search"/></svg>
       </div>
-      <div class="ob-title">تحقق من<br><span class="ob-acc">أي تاريخ</span></div>
-      <div class="ob-desc">اختر أي تاريخ واعرف فوراً: هل ستكون في دوام أو إجازة؟ وكم يوم متبقي؟</div>
+      <div class="ob-title" id="ob_t2">تحقق من أي تاريخ</div>
+      <div class="ob-desc" id="ob_d2">اختر أي تاريخ واعرف فوراً هل ستكون في دوام أو إجازة، وكم يوماً يتبقى</div>
     </div>
     <div class="ob-slide">
       <div class="ob-visual">
@@ -512,8 +525,8 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
         <div class="ob-orbit-2"></div>
         <svg><use href="#i-chart"/></svg>
       </div>
-      <div class="ob-title">تفصيل الراتب<br><span class="ob-acc">شهر بشهر</span></div>
-      <div class="ob-desc">إذا امتد الدوام على شهرين، يفصّل الراتب لكل شهر — مع التاريخ الهجري والميلادي</div>
+      <div class="ob-title" id="ob_t3">تفصيل الراتب شهر بشهر</div>
+      <div class="ob-desc" id="ob_d3">إذا امتد الدوام على شهرين، يظهر الراتب لكل شهر مع التاريخ الميلادي والهجري</div>
     </div>
     <div class="ob-slide">
       <div class="ob-visual">
@@ -521,9 +534,9 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
         <div class="ob-orbit-2"></div>
         <svg><use href="#i-lock"/></svg>
       </div>
-      <div class="ob-title">خصوصيتك<br><span class="ob-acc">مضمونة 100٪</span></div>
-      <div class="ob-desc">جميع بياناتك تُحفظ محلياً على جهازك — لا سيرفرات، لا تسجيل، لا أحد يرى بياناتك غيرك</div>
-      <div class="ob-badge"><svg width="12" height="12"><use href="#i-check"/></svg> لا يوجد حساب مطلوب</div>
+      <div class="ob-title" id="ob_t4">خصوصيتك محفوظة</div>
+      <div class="ob-desc" id="ob_d4">كل بياناتك تبقى على جهازك. لا حساب، ولا يطلع أحد عليها غيرك</div>
+      <div class="ob-badge"><svg width="12" height="12"><use href="#i-check"/></svg> <span id="ob_b4">لا يوجد حساب مطلوب</span></div>
     </div>
   </div>
   <div class="ob-dots" id="obDots">
@@ -559,7 +572,7 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
       <div class="flds">
         <div>
           <div class="flbl" id="s_startLbl">تاريخ بداية أول دوام</div>
-          <div class="date-slot"><input class="finput" type="date" id="s_startDate"></div>
+          <label class="date-hit"><span class="date-display"><span class="date-display-val ph">اختر تاريخاً</span><svg><use href="#i-calendar"/></svg></span><input class="date-native" type="date" id="s_startDate"></label>
         </div>
       </div>
     </div>
@@ -568,8 +581,8 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
       <div class="flds">
         <div>
           <div class="flbl" id="s_baseLbl">الراتب الأساسي + البدلات (ر.س)</div>
-          <div style="font-size:11px;color:var(--gold);margin-bottom:6px;line-height:1.5">⚠ يشمل: الأساسي + بدل مواصلات + بدل سكن — مطروحاً منه التأمينات</div>
-          <input class="finput" type="number" id="s_base" placeholder="الراتب - التأمينات" step="0.01">
+          <div id="s_baseHint" style="font-size:11px;color:var(--gold);margin-bottom:6px;line-height:1.5">يشمل الأساسي وبدل المواصلات وبدل السكن بعد خصم التأمينات</div>
+          <input class="finput" type="number" id="s_base" placeholder="الراتب بعد التأمينات" step="0.01">
         </div>
         <div>
           <div class="flbl" id="s_workLbl">بدل اليوم العادي (ر.س)</div>
@@ -600,7 +613,7 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
   <div class="scroll-body">
     <div class="status-hero" id="statusHero">
       <div class="sh-top">
-        <div class="sh-icon"><svg id="sh_iconSvg"><use href="#i-hardhat"/></svg></div>
+        <div class="sh-icon"><svg id="sh_iconSvg"><use href="#i-briefcase"/></svg></div>
         <div class="sh-text">
           <div class="sh-label" id="sh_label">حالتك الآن</div>
           <div class="sh-status" id="sh_statusText">—</div>
@@ -715,17 +728,17 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
     <div class="add-form" id="calAddForm">
       <div><div class="flbl" id="caf_nl">اسم الإجازة / التذكير</div><input class="finput" type="text" id="caf_name" placeholder="مثال: اليوم الوطني"></div>
       <div class="toggle-row" style="margin-bottom:0">
-        <button class="tog-opt active" id="caf_type_hol" onclick="setCalHolType('custom',this)"><svg><use href="#i-calendar"/></svg><span>إجازة (تحسب)</span></button>
-        <button class="tog-opt" id="caf_type_rem" onclick="setCalHolType('reminder',this)"><svg><use href="#i-bell"/></svg><span>تذكير</span></button>
+        <button class="tog-opt active" id="caf_type_hol" onclick="setCalHolType('custom',this)"><svg><use href="#i-calendar"/></svg><span id="caf_holLbl">إجازة تُحسب</span></button>
+        <button class="tog-opt" id="caf_type_rem" onclick="setCalHolType('reminder',this)"><svg><use href="#i-bell"/></svg><span id="caf_remLbl">تذكير</span></button>
       </div>
       <div id="caf_hint" class="af-hint" style="color:var(--rest)">✓ ستُضاف للراتب وتظهر في التقويم</div>
       <div class="form-grid">
-        <div><div class="flbl">من</div><div class="date-slot"><input class="finput" type="date" id="caf_from"></div></div>
-        <div><div class="flbl">إلى</div><div class="date-slot"><input class="finput" type="date" id="caf_to"></div></div>
+        <div><div class="flbl" id="caf_fromLbl">من</div><label class="date-hit"><span class="date-display"><span class="date-display-val ph">اختر تاريخاً</span><svg><use href="#i-calendar"/></svg></span><input class="date-native" type="date" id="caf_from"></label></div>
+        <div><div class="flbl" id="caf_toLbl">إلى</div><label class="date-hit"><span class="date-display"><span class="date-display-val ph">اختر تاريخاً</span><svg><use href="#i-calendar"/></svg></span><input class="date-native" type="date" id="caf_to"></label></div>
       </div>
       <div class="btn-row">
-        <button class="btn-s gold" onclick="addCalHol()"><svg><use href="#i-check"/></svg><span>حفظ</span></button>
-        <button class="btn-s ghost" onclick="toggleCalAddForm()">إلغاء</button>
+        <button class="btn-s gold" onclick="addCalHol()"><svg><use href="#i-check"/></svg><span id="caf_save">حفظ</span></button>
+        <button class="btn-s ghost" id="caf_cancel" onclick="toggleCalAddForm()">إلغاء</button>
       </div>
     </div>
     <div id="calContainer" class="cycle-anim"></div>
@@ -832,17 +845,17 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
       <div class="add-form" id="addForm">
         <div><div class="flbl" id="af_nl">اسم الإجازة / التذكير</div><input class="finput" type="text" id="af_name" placeholder="مثال: اليوم الوطني"></div>
         <div class="toggle-row">
-          <button class="tog-opt active" id="af_type_hol" onclick="setHolType('custom',this)"><svg><use href="#i-calendar"/></svg><span>إجازة (تحسب)</span></button>
-          <button class="tog-opt" id="af_type_rem" onclick="setHolType('reminder',this)"><svg><use href="#i-bell"/></svg><span>تذكير</span></button>
+          <button class="tog-opt active" id="af_type_hol" onclick="setHolType('custom',this)"><svg><use href="#i-calendar"/></svg><span id="af_holLbl">إجازة تُحسب</span></button>
+          <button class="tog-opt" id="af_type_rem" onclick="setHolType('reminder',this)"><svg><use href="#i-bell"/></svg><span id="af_remLbl">تذكير</span></button>
         </div>
         <div id="af_hint" class="af-hint">✓ ستُضاف للراتب وتظهر في التقويم</div>
         <div class="form-grid">
-          <div><div class="flbl" id="af_fl">من</div><div class="date-slot"><input class="finput" type="date" id="af_from"></div></div>
-          <div><div class="flbl" id="af_tl">إلى</div><div class="date-slot"><input class="finput" type="date" id="af_to"></div></div>
+          <div><div class="flbl" id="af_fl">من</div><label class="date-hit"><span class="date-display"><span class="date-display-val ph">اختر تاريخاً</span><svg><use href="#i-calendar"/></svg></span><input class="date-native" type="date" id="af_from"></label></div>
+          <div><div class="flbl" id="af_tl">إلى</div><label class="date-hit"><span class="date-display"><span class="date-display-val ph">اختر تاريخاً</span><svg><use href="#i-calendar"/></svg></span><input class="date-native" type="date" id="af_to"></label></div>
         </div>
         <div class="btn-row">
-          <button class="btn-s gold" onclick="addHol()"><svg><use href="#i-check"/></svg><span>حفظ</span></button>
-          <button class="btn-s ghost" onclick="toggleAddForm()">إلغاء</button>
+          <button class="btn-s gold" onclick="addHol()"><svg><use href="#i-check"/></svg><span id="af_save">حفظ</span></button>
+          <button class="btn-s ghost" id="af_cancel" onclick="toggleAddForm()">إلغاء</button>
         </div>
       </div>
       <div id="holsList"></div>
@@ -885,8 +898,8 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
       <div><div class="flbl" id="em_wl">بدل اليوم العادي</div><input class="finput" type="number" id="em_work" step="0.01"></div>
       <div><div class="flbl" id="em_hl">بدل يوم الجمعة / إجازة</div><input class="finput" type="number" id="em_hol" step="0.01"></div>
       <div class="btn-row">
-        <button class="btn-s gold" onclick="saveEdit()"><svg><use href="#i-check"/></svg><span>حفظ</span></button>
-        <button class="btn-s ghost" onclick="closeModal('editModal')">إلغاء</button>
+        <button class="btn-s gold" onclick="saveEdit()"><svg><use href="#i-check"/></svg><span id="em_save">حفظ</span></button>
+        <button class="btn-s ghost" id="em_cancel" onclick="closeModal('editModal')">إلغاء</button>
       </div>
     </div>
   </div>
@@ -896,10 +909,10 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
     <div class="modal-handle"></div>
     <div class="modal-title" id="sm_title">تعديل تاريخ البداية</div>
     <div class="modal-flds">
-      <div><div class="flbl" id="sm_lbl">تاريخ بداية أول دوام</div><div class="date-slot"><input class="finput" type="date" id="sm_date"></div></div>
+      <div><div class="flbl" id="sm_lbl">تاريخ بداية أول دوام</div><label class="date-hit"><span class="date-display"><span class="date-display-val ph">اختر تاريخاً</span><svg><use href="#i-calendar"/></svg></span><input class="date-native" type="date" id="sm_date"></label></div>
       <div class="btn-row">
-        <button class="btn-s gold" onclick="saveStart()"><svg><use href="#i-check"/></svg><span>حفظ</span></button>
-        <button class="btn-s ghost" onclick="closeModal('startModal')">إلغاء</button>
+        <button class="btn-s gold" onclick="saveStart()"><svg><use href="#i-check"/></svg><span id="sm_save">حفظ</span></button>
+        <button class="btn-s ghost" id="sm_cancel" onclick="closeModal('startModal')">إلغاء</button>
       </div>
     </div>
   </div>
@@ -911,8 +924,8 @@ html[dir="ltr"] .set-arr svg{transform:scaleX(-1)}
     <div class="modal-flds">
       <div><div class="flbl" id="nm_lbl">اسمك</div><input class="finput" type="text" id="nm_name" placeholder="مثال: عبدالله"></div>
       <div class="btn-row">
-        <button class="btn-s gold" onclick="saveName()"><svg><use href="#i-check"/></svg><span>حفظ</span></button>
-        <button class="btn-s ghost" onclick="closeModal('nameModal')">إلغاء</button>
+        <button class="btn-s gold" onclick="saveName()"><svg><use href="#i-check"/></svg><span id="nm_save">حفظ</span></button>
+        <button class="btn-s ghost" id="nm_cancel" onclick="closeModal('nameModal')">إلغاء</button>
       </div>
     </div>
   </div>
@@ -949,8 +962,10 @@ function _cdSet(elId, key, val) {
 }
 
 function g2h(gy,gm,gd){var j1=Math.floor((14-gm)/12);var y=gy+4800-j1;var m=gm+12*j1-3;var jdn=gd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045;var l=jdn-1948440+10632;var n=Math.floor((l-1)/10631);l=l-10631*n+354;var j=Math.floor((10985-l)/5316)*Math.floor((50*l)/17719)+Math.floor(l/5670)*Math.floor((43*l)/15238);l=l-Math.floor((30-j)/15)*Math.floor((17719*j)/50)-Math.floor(j/16)*Math.floor((15238*j)/43)+29;var hm=Math.floor((24*l)/709);var hd=l-Math.floor((709*hm)/24);var hy=30*n+j-30;return{y:hy,m:hm,d:hd};}
-function hijriLong(date){try{var h=g2h(date.getFullYear(),date.getMonth()+1,date.getDate());return h.d+' '+HM[h.m-1]+' '+h.y+' هـ';}catch(e){return '';}}
-function hijriShort(date){try{var h=g2h(date.getFullYear(),date.getMonth()+1,date.getDate());return HM[h.m-1]+' '+h.y+' هـ';}catch(e){return '';}}
+var HM_EN=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qidah','Dhu al-Hijjah'];
+function hijriLong(date){try{var h=g2h(date.getFullYear(),date.getMonth()+1,date.getDate());if(cfg.lang==='en')return h.d+' '+HM_EN[h.m-1]+' '+h.y+' AH';return h.d+' '+HM[h.m-1]+' '+h.y+' هـ';}catch(e){return '';}}
+function hijriShort(date){try{var h=g2h(date.getFullYear(),date.getMonth()+1,date.getDate());if(cfg.lang==='en')return HM_EN[h.m-1]+' '+h.y+' AH';return HM[h.m-1]+' '+h.y+' هـ';}catch(e){return '';}}
+function displayHolName(name){if(!name||cfg.lang!=='en')return name||'';return String(name).replace(/عيد الفطر/g,'Eid al-Fitr').replace(/عيد الأضحى/g,'Eid al-Adha').replace(/اليوم التأسيسي/g,'Founding Day').replace(/اليوم الوطني/g,'National Day');}
 
 var T={
 ar:{cycleNo:'دوام',current:'الحالي',curr:'ر.س',homeNav:'الرئيسية',calNav:'التقويم',salNav:'الراتب',statusLabel:'حالتك الآن',inShift:'أنت في الدوام',inVacation:'أنت في الإجازة',untilVacation:'المتبقي على الإجازة',untilShift:'المتبقي على الدوام',days:'يوم',day:'يوم',shiftStart:'بداية الدوام',shiftEnd:'نهاية الدوام',shiftNo:'رقم الدوام',offDays:'أيام إجازة',specialDays:'أيام خاصة',salTotal:'راتبك المتوقع',salNote:'يوم عادي',salNote2:'يوم جمعة/إجازة',viewDetails:'التفاصيل الكاملة',bkTitle:'تفصيل الراتب شهر بشهر',base:'الراتب الأساسي والبدلات',normal:'أيام عادية',special:'أيام جمعة/إجازة',grandTotal:'إجمالي الدوام',calLeg:['دوام','جمعة','إجازة رسمية','مخصصة','تذكير','اليوم'],phTitle:'إجازات هذه الفترة',noteTitle:'ملاحظات الدوام',noHols:'لا توجد إجازات في هذه الفترة',official:'رسمي',custom:'مخصص',reminder:'تذكير',daysInShift:'أيام في الدوام',qcTitle:'تحقق من تاريخ',qcSub:'اختر أي تاريخ واعرف هل ستكون في دوام أو إجازة',qcBefore:'قبل بداية دوامك',settings:'الإعدادات',settingsSub:'التخصيص',secProfile:'الملف الشخصي',secApp:'المظهر واللغة',secLang:'اللغة',secSal:'بيانات الدوام والراتب',secHols:'الأعياد والمناسبات',secSync:'المزامنة',secNotif:'التنبيهات',nameLbl:'الاسم',editSal:'تعديل الراتب والبدلات',startDate:'تاريخ بداية أول دوام',addHol:'إضافة إجازة يدوياً',syncLbl:'مزامنة الإجازات الرسمية',syncSub:'من الإنترنت',resetLbl:'مسح جميع البيانات',notifLbl:'إشعار بداية الدوام',dark:'داكن',light:'فاتح',saved:'✓ تم الحفظ',deleted:'✓ تم الحذف',added:'✓ تمت الإضافة',synced:'✓ تم تحديث الإجازات',syncFail:'تعذر الاتصال',local:'محلي',syncing:'جاري المزامنة...',syncDone:'مزامن',setupTitle:'إعداد التطبيق',setupSub:'أدخل بياناتك مرة واحدة وستُحفظ على جهازك',langLbl:'اللغة',periodLbl:'فترة الدوام الأولى',startLbl:'تاريخ بداية أول دوام',salLbl:'الراتب والبدلات',baseLbl:'الراتب الأساسي + البدلات (ر.س)',workLbl:'بدل اليوم العادي (ر.س)',holLbl:'بدل الجمعة / إجازة رسمية (ر.س)',saveBtn:'حفظ وابدأ',nameOptional:'اسمك (اختياري)',greetMorning:'صباح الخير',greetAfternoon:'مساء الخير',greetEvening:'مساء الخير',greetNight:'ليلة سعيدة',friend:'يا صديقي',cdLabel:'الوقت المتبقي',milestoneShiftEnd:'باقي على الإجازة',milestoneShiftStart:'باقي على بداية الدوام',beforeShift:'لم يبدأ بعد',calendar:'التقويم',salary:'الراتب',profile:'الحساب',holTip:'✓ ستُضاف للراتب وتظهر في التقويم',remTip:'تذكير فقط — لن تؤثر على الراتب'},
@@ -1047,12 +1062,21 @@ function fmt(n){try{return n.toLocaleString('en-US',{minimumFractionDigits:2,max
 function fmtD(d){return pad(d.getDate())+' / '+pad(d.getMonth()+1)+' / '+d.getFullYear();}
 function fmtISO(s){var p=String(s||'').split('-');if(p.length<3)return s||'';return p[2]+'-'+p[1]+'-'+p[0];}
 function motionOk(){try{return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return true;}}
-function syncQcLabel(){
-  var el=document.getElementById('qc_date');var lab=document.getElementById('qc_dateLabel');
-  if(!el||!lab)return;
-  if(!el.value){lab.textContent=cfg.lang==='ar'?'اختر تاريخاً':'Pick a date';lab.classList.add('ph');return;}
-  lab.classList.remove('ph');lab.textContent=fmtD(parseD(el.value));
+function syncOneDate(el){
+  if(!el||!el.parentElement)return;
+  var lab=el.parentElement.querySelector('.date-display-val');
+  if(!lab)return;
+  if(!el.value){lab.textContent=cfg.lang==='ar'?'اختر تاريخاً':'Select a date';lab.classList.add('ph');return;}
+  lab.classList.remove('ph');
+  try{lab.textContent=fmtD(parseD(el.value));}catch(e){lab.textContent=el.value;}
 }
+function syncDateLabels(){
+  var nodes=document.querySelectorAll('.date-hit input[type="date"]');
+  for(var i=0;i<nodes.length;i++)syncOneDate(nodes[i]);
+}
+function syncQcLabel(){syncDateLabels();}
+document.addEventListener('input', function(e){var n=e.target; if(n && n.closest && n.closest('.date-hit')) syncOneDate(n);});
+document.addEventListener('change', function(e){var n=e.target; if(n && n.closest && n.closest('.date-hit')) syncOneDate(n);});
 function openNativeDate(id){
   var el=document.getElementById(id);if(!el)return;
   try{el.focus();}catch(e){}
@@ -1091,7 +1115,7 @@ function obNext(){
   }catch(e){endOb();}
 }
 function obSkip(){endOb();}
-function endOb(){try{document.getElementById('s_startDate').value=dkey(new Date());}catch(e){}showScreen('setupScreen');}
+function endOb(){try{document.getElementById('s_startDate').value=dkey(new Date());syncDateLabels();}catch(e){}showScreen('setupScreen');}
 function setupLang(lang,btn){cfg.lang=lang;var opts=document.querySelectorAll('.lang-opt');for(var i=0;i<opts.length;i++)opts[i].classList.remove('sel');btn.classList.add('sel');applyLang();}
 
 function saveSetup(){
@@ -1128,6 +1152,43 @@ function applyLang(){
     _s('grp_danger',isAr?'منطقة الخطر':'Danger Zone');
     _s('set_hi',t.settings);
     _s('cal_addLbl',isAr?'إضافة تذكير أو إجازة':'Add a reminder or holiday');
+    _s('s_baseHint',isAr?'يشمل الأساسي وبدل المواصلات وبدل السكن بعد خصم التأمينات':'Includes base pay, transport, and housing, after insurance');
+    _s('ob_t1',isAr?'حاسبة الراتب':'Salary Calculator');
+    _s('ob_d1',isAr?'تطبيق لنظام 29/27 يحسب راتبك بدقة حسب دوامك الفعلي، مع الجمع والإجازات':'A 29/27 planner that calculates pay from your actual shift, including Fridays and holidays');
+    _s('ob_b1',isAr?'بياناتك على جهازك فقط':'Your data stays on this device');
+    _s('ob_t2',isAr?'تحقق من أي تاريخ':'Check any date');
+    _s('ob_d2',isAr?'اختر أي تاريخ واعرف فوراً هل ستكون في دوام أو إجازة، وكم يوماً يتبقى':'Pick a date to see if you will be working or off, and how many days remain');
+    _s('ob_t3',isAr?'تفصيل الراتب شهر بشهر':'Pay, month by month');
+    _s('ob_d3',isAr?'إذا امتد الدوام على شهرين، يظهر الراتب لكل شهر مع التاريخ الميلادي والهجري':'If a shift spans two months, pay is split for each month with Gregorian and Hijri dates');
+    _s('ob_t4',isAr?'خصوصيتك محفوظة':'Your privacy stays yours');
+    _s('ob_d4',isAr?'كل بياناتك تبقى على جهازك. لا حساب، ولا يطلع أحد عليها غيرك':'Everything stays on your device. No account, and nobody else can see it');
+    _s('ob_b4',isAr?'لا يوجد حساب مطلوب':'No account needed');
+    _s('caf_nl',isAr?'اسم الإجازة أو التذكير':'Holiday or reminder name');
+    _s('caf_fromLbl',isAr?'من':'From');_s('caf_toLbl',isAr?'إلى':'To');
+    _s('caf_holLbl',isAr?'إجازة تُحسب':'Counted holiday');_s('caf_remLbl',isAr?'تذكير':'Reminder');
+    _s('caf_save',isAr?'حفظ':'Save');_s('caf_cancel',isAr?'إلغاء':'Cancel');
+    _s('af_holLbl',isAr?'إجازة تُحسب':'Counted holiday');_s('af_remLbl',isAr?'تذكير':'Reminder');
+    _s('af_save',isAr?'حفظ':'Save');_s('af_cancel',isAr?'إلغاء':'Cancel');
+    _s('em_save',isAr?'حفظ':'Save');_s('em_cancel',isAr?'إلغاء':'Cancel');
+    _s('sm_save',isAr?'حفظ':'Save');_s('sm_cancel',isAr?'إلغاء':'Cancel');
+    _s('nm_save',isAr?'حفظ':'Save');_s('nm_cancel',isAr?'إلغاء':'Cancel');
+    _s('noteSaved',isAr?'تم الحفظ':'Saved');
+    _s('af_hint', (typeof _holType!=='undefined' && _holType==='reminder') ? t.remTip : t.holTip);
+    _s('caf_hint', (typeof _calHolType!=='undefined' && _calHolType==='reminder') ? t.remTip : t.holTip);
+    var ph=function(id,text){var el=document.getElementById(id);if(el)el.placeholder=text;};
+    ph('s_name',isAr?'مثال: عبدالله':'e.g. Sam');
+    ph('s_base',isAr?'الراتب بعد التأمينات':'Pay after insurance');
+    ph('s_work',isAr?'بدل اليوم العادي':'Regular day rate');
+    ph('s_hol',isAr?'بدل الجمعة أو الإجازة':'Friday or holiday rate');
+    ph('cycleNote',isAr?'اكتب ملاحظاتك هنا...':'Write your notes here...');
+    ph('caf_name',isAr?'مثال: اليوم الوطني':'e.g. National Day');
+    ph('af_name',isAr?'مثال: اليوم الوطني':'e.g. National Day');
+    ph('nm_name',isAr?'مثال: عبدالله':'e.g. Sam');
+    var nd=document.getElementById('notifDays');
+    if(nd&&nd.options.length>=5){var labels=isAr?['قبل يوم','قبل يومين','قبل 3 أيام','قبل 5 أيام','قبل أسبوع']:['1 day before','2 days before','3 days before','5 days before','1 week before'];for(var ni=0;ni<5;ni++)nd.options[ni].text=labels[ni];}
+    var sk=document.getElementById('obSkip');var nx=document.getElementById('obNext');
+    if(sk)sk.textContent=isAr?'تخطي':'Skip';
+    if(nx)nx.textContent=(typeof obIdx!=='undefined'&&obIdx>=3)?(isAr?'ابدأ الآن':'Start'):(isAr?'التالي':'Next');
     var dates=document.querySelectorAll('input[type="date"]');
     for(var di=0;di<dates.length;di++)dates[di].lang=isAr?'ar-SA':'en-GB';
     try{syncQcLabel();}catch(e2){}
@@ -1138,7 +1199,7 @@ function applyLang(){
 <script>
 function syncThemeColor(){var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',cfg.theme==='light'?'#F5F6F8':'#090B10');}
 function setTheme(th){cfg.theme=th;document.documentElement.setAttribute('data-theme',th);syncThemeColor();var td=document.getElementById('th_dark');var tl=document.getElementById('th_light');if(td)td.classList.toggle('active',th==='dark');if(tl)tl.classList.toggle('active',th==='light');save();}
-function setLang(lang){cfg.lang=lang;save();applyLang();renderAll();updateSetDisplay();try{var q=document.getElementById('qc_date');if(q&&q.value)checkDate();}catch(e){}}
+function setLang(lang){cfg.lang=lang;save();applyLang();renderAll();updateSetDisplay();try{renderHolsList();}catch(e){}try{renderEidAdj();}catch(e){}try{var q=document.getElementById('qc_date');if(q&&q.value)checkDate();}catch(e){}}
 function getCycle(idx){var s=new Date(cfg.startDate);s.setHours(0,0,0,0);var start=new Date(s.getTime()+idx*CYCLE*86400000);var end=new Date(start.getTime()+(WORK-1)*86400000);return{start:start,end:end};}
 function getCurrentIdx(){var today=new Date();today.setHours(0,0,0,0);var s=new Date(cfg.startDate);s.setHours(0,0,0,0);var diff=Math.floor((today-s)/86400000);return diff<0?0:Math.floor(diff/CYCLE);}
 function getStatus(date){
@@ -1205,7 +1266,7 @@ function renderMilestone(){
   var t=T[cfg.lang];var s=getStatus();if(!s)return;
   if(s.type==='before'){setIcon('ms_ico','i-calendar');_s('ms_lbl',t.beforeShift);_s('ms_main','—');_s('ms_date','');return;}
   if(s.type==='work'){setIcon('ms_ico','i-palm');_s('ms_lbl',t.milestoneShiftEnd);_s('ms_main',s.remainInPeriod+' '+t.days);_s('ms_date',fmtD(s.offStart));}
-  else{setIcon('ms_ico','i-hardhat');_s('ms_lbl',t.milestoneShiftStart);_s('ms_main',s.remainInPeriod+' '+t.days);var nextStart=new Date(s.offEnd.getTime()+86400000);_s('ms_date',fmtD(nextStart));}
+  else{setIcon('ms_ico','i-briefcase');_s('ms_lbl',t.milestoneShiftStart);_s('ms_main',s.remainInPeriod+' '+t.days);var nextStart=new Date(s.offEnd.getTime()+86400000);_s('ms_date',fmtD(nextStart));}
 }
 
 function clearCheck(){var input=document.getElementById('qc_date');if(input)input.value='';var r=document.getElementById('qc_result');if(r){r.className='qc-result';r.innerHTML='';}var c=document.getElementById('qc_clear');if(c)c.classList.remove('show');try{syncQcLabel();}catch(e){}}
@@ -1232,7 +1293,7 @@ function qcMonthHtml(sel){
     else if(st&&st.type==='rest')cls+=' is-rest';
     if(isTod)cls+=' is-today';
     if(d.getTime()===sel.getTime())cls+=' is-picked';
-    var hijD='';try{var hobj=g2h(yr,mo+1,day);hijD=toAr(hobj.d);}catch(e){}
+    var hijD='';try{var hobj=g2h(yr,mo+1,day);hijD=cfg.lang==='ar'?toAr(hobj.d):String(hobj.d);}catch(e){}
     h+='<div class="'+cls+'"><span class="cal-day-g">'+day+'</span><span class="cal-day-h">'+hijD+'</span>'+(ht==='official'||ht==='custom'||ht==='reminder'?'<i class="cal-evt"></i>':'')+'</div>';
   }
   h+='</div>';
@@ -1256,7 +1317,7 @@ function checkDate(){
   else{st='<div class="qc-status rest">'+dateLine+'<div class="qc-r-top"><div class="qc-r-ico"><svg><use href="#i-sun"/></svg></div><div class="qc-r-status">'+t.inVacation+'</div></div><div class="qc-r-rows"><div class="qc-r-row"><div class="qc-r-lbl">'+(isAr?'اليوم':'Day')+'</div><div class="qc-r-val big">'+s.dayInPeriod+' / '+s.totalInPeriod+'</div></div><div class="qc-r-row"><div class="qc-r-lbl">'+t.untilShift+'</div><div class="qc-r-val">'+s.remainInPeriod+' '+t.days+'</div></div></div><div class="qc-r-period">'+fmtD(s.offStart)+' — '+fmtD(s.offEnd)+'</div></div>';}
   var hs=holsOnDate(dkey(sel));
   if(hs.length){
-    var names=[];for(var q=0;q<hs.length;q++){var hn=hs[q].name;if(!isAr){hn=hn.replace('عيد الفطر','Eid al-Fitr').replace('عيد الأضحى','Eid al-Adha').replace('اليوم التأسيسي','Founding Day').replace('اليوم الوطني','National Day');}names.push(esc(hn)+(hs[q].type==='reminder'?(isAr?' (تذكير)':' (reminder)'):''));}
+    var names=[];for(var q=0;q<hs.length;q++){names.push(esc(displayHolName(hs[q].name))+(hs[q].type==='reminder'?(isAr?' (تذكير)':' (reminder)'):''));}
     var holHtml='<div class="qc-hol-line"><svg width="14" height="14"><use href="#i-star"/></svg><span>'+names.join('، ')+'</span></div>';
     st=st.replace(/<\/div>$/,holHtml+'</div>');
   }
@@ -1373,7 +1434,7 @@ function renderCal(start,end){
       if(isTod)cls+=' is-today';
       /* Hijri day number */
       var hijD='';
-      try{var hobj=g2h(yr,mo+1,day);hijD=toAr(hobj.d);}catch(e){}
+      try{var hobj=g2h(yr,mo+1,day);hijD=cfg.lang==='ar'?toAr(hobj.d):String(hobj.d);}catch(e){}
       h+='<div class="'+cls+'"><span class="cal-day-g">'+day+'</span><span class="cal-day-h">'+hijD+'</span>'+(ht==='official'||ht==='custom'||ht==='reminder'?'<i class="cal-evt"></i>':'')+'</div>';
     }
     h+='</div>';
@@ -1382,7 +1443,7 @@ function renderCal(start,end){
   }
   var el=document.getElementById('calContainer');if(el)el.innerHTML=h;
 }
-function renderPH(start,end,t){var ph=holsInRange(start,end);var el=document.getElementById('periodHols');if(!el)return;if(!ph.length){el.innerHTML='<div class="empty"><div class="empty-ico"><svg><use href="#i-check"/></svg></div>'+t.noHols+'</div>';return;}var h='';for(var i=0;i<ph.length;i++){var hh=ph[i];h+='<div class="hol-item"><div class="hol-info"><div class="hol-name">'+esc(hh.name)+'</div><div class="hol-date"><bdi>'+fmtISO(hh.from)+'</bdi>'+(hh.from!==hh.to?' – <bdi>'+fmtISO(hh.to)+'</bdi>':'')+'</div></div><span class="hol-badge '+safeType(hh.type)+'">'+(t[safeType(hh.type)]||'')+'</span></div>';}el.innerHTML=h;}
+function renderPH(start,end,t){var ph=holsInRange(start,end);var el=document.getElementById('periodHols');if(!el)return;if(!ph.length){el.innerHTML='<div class="empty"><div class="empty-ico"><svg><use href="#i-check"/></svg></div>'+t.noHols+'</div>';return;}var h='';for(var i=0;i<ph.length;i++){var hh=ph[i];h+='<div class="hol-item"><div class="hol-info"><div class="hol-name">'+esc(displayHolName(hh.name))+'</div><div class="hol-date"><bdi>'+fmtISO(hh.from)+'</bdi>'+(hh.from!==hh.to?' – <bdi>'+fmtISO(hh.to)+'</bdi>':'')+'</div></div><span class="hol-badge '+safeType(hh.type)+'">'+(t[safeType(hh.type)]||'')+'</span></div>';}el.innerHTML=h;}
 
 /* ═══ COUNTDOWN with FLIP ANIMATION ═══ */
 function startCD(){if(cdTimer)clearInterval(cdTimer);updateCD();cdTimer=setInterval(updateCD,1000);}
@@ -1483,7 +1544,7 @@ function renderHolsList(){
   if(!holidays.length){el.innerHTML='<div class="empty"><div class="empty-ico"><svg><use href="#i-calendar"/></svg></div>'+t.noHols+'</div>';return;}
   var yNow=new Date().getFullYear();var yLo=yNow-1,yHi=yNow+2;if(cfg.startDate){var yS=parseD(cfg.startDate).getFullYear();if(yS-1<yLo)yLo=yS-1;}
   var sorted=holidays.filter(function(x){if(x.type!=='official'||!x.id)return true;var yy=parseInt(x.from.slice(0,4),10);return yy>=yLo&&yy<=yHi;}).sort(function(a,b){return a.from<b.from?-1:a.from>b.from?1:0;});
-  var h='';for(var i=0;i<sorted.length;i++){var hh=sorted[i];var oi=userHols.indexOf(hh);h+='<div class="hol-item">'+(oi<0?'':'<button class="hol-del" onclick="delHol('+oi+')"><svg><use href="#i-close"/></svg></button>')+'<div class="hol-info"><div class="hol-name">'+esc(hh.name)+'</div><div class="hol-date"><bdi>'+fmtISO(hh.from)+'</bdi>'+(hh.from!==hh.to?' – <bdi>'+fmtISO(hh.to)+'</bdi>':'')+'</div></div><span class="hol-badge '+safeType(hh.type)+'">'+(t[safeType(hh.type)]||'')+'</span></div>';}
+  var h='';for(var i=0;i<sorted.length;i++){var hh=sorted[i];var oi=userHols.indexOf(hh);h+='<div class="hol-item">'+(oi<0?'':'<button class="hol-del" onclick="delHol('+oi+')"><svg><use href="#i-close"/></svg></button>')+'<div class="hol-info"><div class="hol-name">'+esc(displayHolName(hh.name))+'</div><div class="hol-date"><bdi>'+fmtISO(hh.from)+'</bdi>'+(hh.from!==hh.to?' – <bdi>'+fmtISO(hh.to)+'</bdi>':'')+'</div></div><span class="hol-badge '+safeType(hh.type)+'">'+(t[safeType(hh.type)]||'')+'</span></div>';}
   el.innerHTML=h;
 }
 function toggleAddForm(){var f=document.getElementById('addForm');if(f)f.classList.toggle('open');}
@@ -1519,7 +1580,7 @@ function addHol(){
 function delHol(idx){if(idx<0||idx>=userHols.length)return;var name=userHols[idx].name;var msg=cfg.lang==='ar'?('حذف: '+name+'؟'):('Delete: '+name+'?');if(!window.confirm(msg))return;userHols.splice(idx,1);rebuildHols();save();renderHolsList();renderAll();showToast(T[cfg.lang].deleted);}
 function openEditModal(){document.getElementById('em_base').value=cfg.base;document.getElementById('em_work').value=cfg.workRate;document.getElementById('em_hol').value=cfg.holRate;document.getElementById('editModal').classList.add('open');}
 function saveEdit(){var b=parseFloat(document.getElementById('em_base').value);var w=parseFloat(document.getElementById('em_work').value);var h=parseFloat(document.getElementById('em_hol').value);if(isNaN(b)||isNaN(w)||isNaN(h)){showToast('⚠');return;}if(b<0||w<0||h<0){showToast('⚠ '+(cfg.lang==='ar'?'لا يمكن إدخال رقم سالب':'Negative numbers are not allowed'));return;}cfg.base=b;cfg.workRate=w;cfg.holRate=h;save();closeModal('editModal');renderAll();updateSetDisplay();showToast(T[cfg.lang].saved);}
-function openStartModal(){document.getElementById('sm_date').value=cfg.startDate||'';document.getElementById('startModal').classList.add('open');}
+function openStartModal(){document.getElementById('sm_date').value=cfg.startDate||'';try{syncDateLabels();}catch(e){}document.getElementById('startModal').classList.add('open');}
 function saveStart(){var d=document.getElementById('sm_date').value;if(!d)return;cfg.startDate=d;save();closeModal('startModal');cycleIdx=getCurrentIdx();renderAll();startCD();updateSetDisplay();showToast(T[cfg.lang].saved);}
 function openNameModal(){document.getElementById('nm_name').value=cfg.name||'';document.getElementById('nameModal').classList.add('open');}
 function saveName(){var n=document.getElementById('nm_name').value.trim();cfg.name=n;save();closeModal('nameModal');updateHomeHeader();updateSetDisplay();showToast(T[cfg.lang].saved);}
@@ -1553,7 +1614,7 @@ try{load();}catch(e){userHols=[];rebuildHols();}
 try{document.documentElement.setAttribute('data-theme',cfg.theme||'dark');syncThemeColor();}catch(e){}
 try{
   if(cfg.startDate){initApp();}
-  else{try{applyLang();}catch(e){}showScreen('obScreen');try{document.getElementById('s_startDate').value=dkey(new Date());}catch(e){}}
+  else{try{applyLang();}catch(e){}showScreen('obScreen');try{document.getElementById('s_startDate').value=dkey(new Date());syncDateLabels();}catch(e){}}
 }catch(e){try{showScreen('obScreen');}catch(e2){}}
 window.addEventListener('resize',function(){try{placeNavPills();}catch(e){}});
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){try{placeNavPills();}catch(e){}});}
