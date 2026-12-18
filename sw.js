@@ -2,12 +2,13 @@
    Paths are relative to this file so the scope stays on the project subpath.
    Bump CACHE when the precached files change. Navigation is network-first, so an
    online open still receives a new index.html even before that bump. */
-var CACHE = 'salary-calc-v1';
+var CACHE = 'salary-calc-v5';
 /* Same URL as the stylesheet in index.html. The page requests it before this
    worker controls the document, so install fetches it explicitly. A modern
    browser User-Agent makes Google return woff2; if the header is dropped, the
    worker's own browser UA is already a woff2 client. */
-var FONT_CSS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap';
+/* Fonts ship with the app under ./fonts, so offline use does not depend on Google. */
+var FONT_CSS = '';
 var FONT_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 var PRECACHE = [
   './',
@@ -15,7 +16,20 @@ var PRECACHE = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './fonts/ibm-arabic-400.woff2',
+  './fonts/ibm-arabic-500.woff2',
+  './fonts/ibm-arabic-600.woff2',
+  './fonts/ibm-arabic-700.woff2',
+  './fonts/ibm-latin-400.woff2',
+  './fonts/ibm-latin-500.woff2',
+  './fonts/ibm-latin-600.woff2',
+  './fonts/ibm-latin-700.woff2',
+  './fonts/jakarta-latin-400.woff2',
+  './fonts/jakarta-latin-500.woff2',
+  './fonts/jakarta-latin-600.woff2',
+  './fonts/jakarta-latin-700.woff2',
+  './fonts/jakarta-latin-800.woff2'
 ];
 
 function isFontHost(hostname) {
@@ -91,6 +105,7 @@ function fontCssRequest() {
 }
 
 function warmFonts(cache) {
+  if (!FONT_CSS) return Promise.resolve();
   return cache.match(FONT_CSS, { ignoreVary: true }).then(function (cachedCss) {
     return cache.keys().then(function (keys) {
       var hasFile = keys.some(function (req) { return req.url.indexOf('fonts.gstatic.com') !== -1; });
